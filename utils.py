@@ -7,16 +7,11 @@ load_dotenv(override=True)
 
 def main():
     client = Client()
-    profile = client.login(os.getenv("ATPRO_HANDLE"), os.getenv("ATPRO_PASSWORD"))
-    print("Welcome,", profile)
-
-    text = (
-        client_utils.TextBuilder()
-        .text("Hello World from ")
-        .link("Python SDK", "https://atproto.blue")
-    )
-    post = client.send_post(text)
-    client.like(post.uri, post.cid)
+    client.login(os.getenv("ATPRO_HANDLE"), os.getenv("ATPRO_PASSWORD"))
+    posts = client.app.bsky.feed.post.list(client.me.did, limit=10)
+    print(posts)
+    for uri, post in posts.records.items():
+        print(uri, post.text)
 
 
 if __name__ == "__main__":
