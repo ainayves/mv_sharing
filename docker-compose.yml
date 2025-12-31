@@ -1,0 +1,11 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi-api
+    ports:
+      - "8000:80"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
